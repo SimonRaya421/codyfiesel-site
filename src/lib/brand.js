@@ -27,7 +27,6 @@ export const AGENT = {
     // PLACEHOLDER BIO. Replace with Cody's own words before launch. Each array item renders as a paragraph.
     'Cody Fiesel is a real estate agent with W Real Estate serving Sonoma, Marin and Napa counties. He works with buyers and sellers across Wine Country, from first homes in Santa Rosa and Petaluma to vineyard properties in Healdsburg and Sonoma.',
     'Cody built his business on relationships, not ads. Most of his clients come from people he already knows, and he treats every transaction like it will be talked about at a dinner table for years, because it will be.',
-    'Outside of real estate, Cody teaches a free community CPR class every month. If you want a seat, the signup is right here on the site.',
   ],
   tagline: 'Sonoma · Marin · Napa',
   heroHeadline: 'Find Your Place in Wine Country',
@@ -56,7 +55,7 @@ export const BROKER = {
 export const CPR = {
   // Cody teaches monthly CPR classes. Shown as a CTA block on the home page
   // when `enabled` is true.
-  enabled: true,
+  enabled: false,
   heading: 'Free Monthly CPR Class',
   blurb: 'Cody hosts a free community CPR certification class every month. Seats are limited.',
   signupUrl: '',                       // external signup link; if empty the contact form is used
