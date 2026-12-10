@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { COLORS, FONTS, COMPLIANCE, SEO_CITIES, SITE, AGENT, BROKER } from '../../../lib/brand';
+import { COLORS, FONTS, COMPLIANCE, SEO_CITIES, SITE, AGENT, BROKER, LISTING_TYPES } from '../../../lib/brand';
 import { fetchListings } from '../../../lib/simplyrets';
 import ListingCard from '../../../components/ListingCard';
 import Link from 'next/link';
@@ -76,7 +76,8 @@ const SLUG_DEFS = {
   },
 };
 
-const VALID_SUB_SLUGS = Object.keys(SLUG_DEFS);
+// Drop pages for property types the feed blocks (e.g. land-and-lots); they 404.
+const VALID_SUB_SLUGS = Object.keys(SLUG_DEFS).filter(s => !SLUG_DEFS[s].params.type || LISTING_TYPES.includes(SLUG_DEFS[s].params.type));
 
 /* ─── Service area whitelist ─── */
 const SERVICE_AREA_CITIES = [
@@ -128,7 +129,7 @@ export default async function CitySlugPage({ params }) {
   const slugDef = SLUG_DEFS[subSlug];
 
   /* 404 if invalid city or slug */
-  if (!cityName || !slugDef) notFound();
+  if (!cityName || !slugDef || !VALID_SUB_SLUGS.includes(subSlug)) notFound();
 
   /* Build API params from slug definition */
   const apiParams = {

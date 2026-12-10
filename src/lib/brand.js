@@ -117,6 +117,12 @@ export const SIMPLYRETS = {
   apiSecret: process.env.SIMPLYRETS_API_SECRET || process.env.SIMPLYRETS_PASSWORD || '',
 };
 
+// Property types Cody's SimplyRETS feed allows. SimplyRETS answers 403 for the
+// whole request if it names any other type (checked 2026-12-10: land,
+// multifamily and commercial are blocked on his feed). Search filters, nav
+// pills and the city "Land & Lots" pages only offer types listed here.
+export const LISTING_TYPES = ['residential', 'condominium', 'rental'];
+
 // Cities that get their own SEO landing page (/healdsburg, /petaluma ...)
 export const SEO_CITIES = [
   'Healdsburg','Sonoma','Petaluma','Santa Rosa','Sebastopol',

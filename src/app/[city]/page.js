@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { COLORS, FONTS, COMPLIANCE, SEO_CITIES, SITE, AGENT, BROKER } from '../../lib/brand';
+import { COLORS, FONTS, COMPLIANCE, SEO_CITIES, SITE, AGENT, BROKER, LISTING_TYPES } from '../../lib/brand';
 import { fetchListings } from '../../lib/simplyrets';
 import ListingCard from '../../components/ListingCard';
 import JsonLd from '../../components/JsonLd';
@@ -26,9 +26,9 @@ const SUB_PAGES = [
   { slug: 'condos-and-townhomes', label: 'Condos & Townhomes' },
   { slug: 'homes-under-1m',       label: 'Homes Under $1M' },
   { slug: 'homes-over-1m',        label: 'Homes Over $1M' },
-  { slug: 'land-and-lots',        label: 'Land & Lots' },
+  { slug: 'land-and-lots',        label: 'Land & Lots', type: 'land' },
   { slug: 'new-listings',         label: 'New Listings' },
-];
+].filter(p => !p.type || LISTING_TYPES.includes(p.type));
 
 /* ─── Service area whitelist (same as /search) ─── */
 const SERVICE_AREA_CITIES = [

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import ListingCard from './ListingCard';
-import { COLORS } from '../lib/brand';
+import { COLORS, LISTING_TYPES } from '../lib/brand';
 
 const FILTER_PILLS = [
   { label: 'All', value: 'all', href: null },
@@ -12,7 +12,7 @@ const NAV_PILLS = [
   { label: 'Condo',        href: '/search?type=condominium' },
   { label: 'Multi-Family', href: '/search?type=multifamily' },
   { label: 'Land',         href: '/search?type=land' },
-];
+].filter(p => LISTING_TYPES.includes(new URLSearchParams(p.href.split('?')[1]).get('type')));
 
 const BED_OPTIONS = [
   { label: 'Any Beds', value: 0 },

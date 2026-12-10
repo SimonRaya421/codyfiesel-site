@@ -1,4 +1,4 @@
-import { COLORS, COMPLIANCE, SITE, AGENT, BROKER } from '../../lib/brand';
+import { COLORS, COMPLIANCE, SITE, AGENT, BROKER, LISTING_TYPES } from '../../lib/brand';
 import { fetchListings } from '../../lib/simplyrets';
 import ListingCard from '../../components/ListingCard';
 import Link from 'next/link';
@@ -33,7 +33,7 @@ const PROPERTY_TYPES = [
   {label:'Condo / Townhome',value:'condominium'},
   {label:'Multi-Family',value:'multifamily'},
   {label:'Land',value:'land'},
-];
+].filter(t => !t.value || LISTING_TYPES.includes(t.value));
 
 const BED_OPTIONS = [
   {label:'Any Beds',value:''},{label:'1+',value:'1'},{label:'2+',value:'2'},
@@ -76,7 +76,9 @@ export default async function SearchPage({ searchParams }) {
   const city = searchParams?.city || '';
   const cities = searchParams?.cities || '';
   const counties = searchParams?.counties || '';
-  const type = searchParams?.type || '';
+  const requestedType = searchParams?.type || '';
+  // A type the feed blocks would make SimplyRETS reject the whole search.
+  const type = LISTING_TYPES.includes(requestedType) ? requestedType : '';
   const minbeds = searchParams?.minbeds || '';
   const minbaths = searchParams?.minbaths || '';
   const minprice = searchParams?.minprice || '';
@@ -129,7 +131,7 @@ export default async function SearchPage({ searchParams }) {
   if (type) {
     apiParams.type = type;
   } else {
-    apiParams.type = ['residential', 'rental', 'condominium', 'multifamily', 'land', 'commercial'];
+    apiParams.type = LISTING_TYPES;
   }
   if (minbeds) apiParams.minbeds = parseInt(minbeds, 10);
   if (minbaths) apiParams.minbathrooms = parseInt(minbaths, 10);
