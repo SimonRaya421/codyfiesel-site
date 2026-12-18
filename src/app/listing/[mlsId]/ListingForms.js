@@ -28,7 +28,7 @@ export default function ListingForms({ mlsId, listingAddress }) {
   });
 
   return (
-    <section id="listing-forms" style={{ maxWidth: '680px', margin: '0 auto', padding: '48px 24px 64px' }}>
+    <section id="listing-forms" style={{ maxWidth: '680px', margin: '0 auto', padding: '48px 24px 64px', scrollMarginTop: '104px' }}>
       <div style={{ display: 'flex', gap: '12px', marginBottom: '32px', flexWrap: 'wrap' }}>
         <button onClick={() => setActiveForm(activeForm === 'tour' ? null : 'tour')} style={btnStyle(activeForm === 'tour')}>
           Schedule a Tour

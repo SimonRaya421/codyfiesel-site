@@ -15,3 +15,29 @@ a:hover{color:var(--color-black);}
 img{max-width:100%;height:auto;display:block;}
 :focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;}
 ::selection{background:var(--color-accent);color:var(--color-white);}
+
+/* ── Phones and iOS ─────────────────────────────────────────────────────────
+   Pages use inline styles, so these rules hook onto classNames and use !important. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+a,button,select,label,summary,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(47,74,99,0.12);}
+/* iOS Safari zooms the whole page when you tap a field whose text is under 16px. iOS only; desktop keeps its sizes. */
+@supports (-webkit-touch-callout:none){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em) !important;}
+}
+
+/* Listing detail (components/ListingDetail.js) */
+.ld-mobile-bar{display:none;}
+@media (max-width:900px){
+  .ld-body{grid-template-columns:minmax(0,1fr) !important;gap:32px !important;padding:24px 16px 40px !important;}
+  .ld-sidebar{position:static !important;}
+  .ld-card{padding:24px 20px !important;}
+  .ld-gallery{grid-template-columns:1fr !important;max-height:none !important;}
+  .ld-gallery-side{display:none !important;}
+  .ld-hero{min-height:0 !important;aspect-ratio:4/3;}
+  .ld-mobile-bar{display:flex;}
+  body:has(.ld-mobile-bar){padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+}
+@media (max-width:480px){
+  .ld-facts{grid-template-columns:minmax(0,1fr) !important;gap:0 !important;}
+  .ld-price{font-size:28px !important;}
+}

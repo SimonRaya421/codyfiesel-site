@@ -67,15 +67,15 @@ export default function ListingDetail({ listing }) {
   const listingOfficeName = office?.name || office?.servingName || '';
 
   return (
-    <div style={{paddingTop:'72px'}}>
+    <div className="ld-page" style={{paddingTop:'96px'}}>
       {/* Photo Gallery — click any photo to open lightbox */}
       {photos?.length > 0 && (
-        <div style={{display:'grid',gridTemplateColumns:photos.length>1?'2fr 1fr':'1fr',gap:'4px',maxHeight:'520px',overflow:'hidden',background:COLORS.fog,position:'relative'}}>
-          <div style={{position:'relative',minHeight:'400px',cursor:'pointer'}} onClick={()=>openLightbox(0)}>
+        <div className="ld-gallery" style={{display:'grid',gridTemplateColumns:photos.length>1?'2fr 1fr':'1fr',gap:'4px',maxHeight:'520px',overflow:'hidden',background:COLORS.fog,position:'relative'}}>
+          <div className="ld-hero" style={{position:'relative',minHeight:'400px',cursor:'pointer'}} onClick={()=>openLightbox(0)}>
             <img src={photos[0]} alt={fullAddress} style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',objectFit:'cover'}} />
           </div>
           {photos.length > 1 && (
-            <div style={{display:'grid',gridTemplateRows:'1fr 1fr',gap:'4px'}}>
+            <div className="ld-gallery-side" style={{display:'grid',gridTemplateRows:'1fr 1fr',gap:'4px'}}>
               {photos.slice(1,3).map((photo,i)=>(
                 <div key={i} style={{position:'relative',minHeight:'200px',cursor:'pointer'}} onClick={()=>openLightbox(i+1)}>
                   <img src={photo} alt={`${fullAddress} photo ${i+2}`} loading="lazy" style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',objectFit:'cover'}} />
@@ -109,7 +109,12 @@ export default function ListingDetail({ listing }) {
         <div style={{
           position:'fixed',inset:0,zIndex:9999,background:'rgba(0,0,0,0.95)',
           display:'flex',alignItems:'center',justifyContent:'center',
-        }} onClick={closeLightbox}>
+        }} onClick={closeLightbox}
+          onTouchStart={e=>{const t=e.touches[0];e.currentTarget.dataset.tx=t.clientX;e.currentTarget.dataset.ty=t.clientY;}}
+          onTouchEnd={e=>{
+            const t=e.changedTouches[0];const dx=t.clientX-Number(e.currentTarget.dataset.tx||t.clientX);const dy=t.clientY-Number(e.currentTarget.dataset.ty||t.clientY);
+            if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();if(dx<0)nextPhoto();else prevPhoto();}
+          }}>
           {/* Close button */}
           <button onClick={closeLightbox} style={{
             position:'absolute',top:'20px',right:'24px',background:'none',border:'none',
@@ -173,7 +178,7 @@ export default function ListingDetail({ listing }) {
           {/* Thumbnail strip */}
           {photos.length > 1 && (
             <div style={{
-              position:'absolute',bottom:'20px',left:'50%',transform:'translateX(-50%)',
+              position:'absolute',bottom:'calc(20px + env(safe-area-inset-bottom))',left:'50%',transform:'translateX(-50%)',
               display:'flex',gap:'8px',maxWidth:'90vw',overflowX:'auto',padding:'8px',
             }} onClick={e=>e.stopPropagation()}>
               {photos.map((photo,i)=>(
@@ -196,10 +201,10 @@ export default function ListingDetail({ listing }) {
       )}
 
       {/* Content + Sidebar */}
-      <div style={{maxWidth:'1280px',margin:'0 auto',padding:'40px 32px 80px',display:'grid',gridTemplateColumns:'1fr 360px',gap:'48px',alignItems:'start'}}>
+      <div className="ld-body" style={{maxWidth:'1280px',margin:'0 auto',padding:'40px 32px 80px',display:'grid',gridTemplateColumns:'minmax(0,1fr) 360px',gap:'48px',alignItems:'start'}}>
         {/* Main Content */}
         <div>
-          <h1 style={{fontFamily:"'Montserrat',sans-serif",fontSize:'32px',fontWeight:700,color:COLORS.black,marginBottom:'4px'}}>{price}</h1>
+          <h1 className="ld-price" style={{fontFamily:"'Montserrat',sans-serif",fontSize:'32px',fontWeight:700,color:COLORS.black,marginBottom:'4px'}}>{price}</h1>
           <p style={{fontSize:'16px',color:COLORS.slate,marginBottom:'8px'}}>{fullAddress}{city?`, ${city}`:''}{state?`, ${state}`:''} {zip}</p>
           <p style={{fontSize:'15px',color:COLORS.black,fontWeight:500,marginBottom:'32px'}}>
             {beds} bd &middot; {baths} ba &middot; {sqft} sqft{lotSize?` · ${lotSize}`:''}{yearBuilt?` · Built ${yearBuilt}`:''}
@@ -214,7 +219,7 @@ export default function ListingDetail({ listing }) {
 
           <div style={{marginBottom:'40px'}}>
             <h2 style={{fontFamily:"'Montserrat',sans-serif",fontSize:'18px',fontWeight:600,marginBottom:'16px'}}>Property Details</h2>
-            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px 32px'}}>
+            <div className="ld-facts" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px 32px'}}>
               {[['MLS#',id],['Type',propType],['Bedrooms',beds],['Bathrooms',baths],['Square Feet',sqft],['Lot Size',lotSize||'—'],['Year Built',yearBuilt||'—'],['Garage',garageSpaces?`${garageSpaces} spaces`:'—']].map(([label,value])=>(
                 <div key={label} style={{display:'flex',justifyContent:'space-between',padding:'10px 0',borderBottom:`1px solid ${COLORS.border}`}}>
                   <span style={{fontSize:'14px',color:COLORS.textMuted}}>{label}</span>
@@ -237,8 +242,8 @@ export default function ListingDetail({ listing }) {
         </div>
 
         {/* Right Sidebar — site agent as buyer's agent ONLY, NO listing agent section */}
-        <div style={{position:'sticky',top:'96px'}}>
-          <div style={{background:COLORS.white,border:`1px solid ${COLORS.border}`,borderRadius:'10px',padding:'36px 32px',boxShadow:'0 2px 16px rgba(0,0,0,0.06)'}}>
+        <div className="ld-sidebar" style={{position:'sticky',top:'96px'}}>
+          <div className="ld-card" style={{background:COLORS.white,border:`1px solid ${COLORS.border}`,borderRadius:'10px',padding:'36px 32px',boxShadow:'0 2px 16px rgba(0,0,0,0.06)'}}>
             <div style={{display:'flex',alignItems:'center',gap:'18px',marginBottom:'24px'}}>
               <Image src={AGENT.headshot} alt={AGENT.fullName} width={82} height={82} style={{borderRadius:'50%',objectFit:'cover'}} />
               <div>
@@ -262,6 +267,20 @@ export default function ListingDetail({ listing }) {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Phones only (see globals.css .ld-mobile-bar): the contact card sits below the details, so keep Call / Tour on screen */}
+      <div className="ld-mobile-bar" style={{
+        position:'fixed',left:0,right:0,bottom:0,zIndex:900,gap:'10px',
+        padding:'10px 16px calc(10px + env(safe-area-inset-bottom))',
+        background:'rgba(255,255,255,0.97)',borderTop:`1px solid ${COLORS.border}`,boxShadow:'0 -4px 16px rgba(0,0,0,0.06)',
+      }}>
+        <a href={SITE.phoneTel} style={{flex:1,textAlign:'center',padding:'14px 8px',background:COLORS.accentBlue,color:COLORS.white,borderRadius:'6px',fontFamily:"'Montserrat',sans-serif",fontSize:'15px',fontWeight:600,textDecoration:'none'}}>
+          Call
+        </a>
+        <button type="button" onClick={()=>{window.dispatchEvent(new Event('sr-open-tour-form'));}} style={{flex:1,textAlign:'center',padding:'14px 8px',background:COLORS.white,color:COLORS.accentBlue,border:`1.5px solid ${COLORS.accentBlue}`,borderRadius:'6px',fontFamily:"'Montserrat',sans-serif",fontSize:'15px',fontWeight:600,cursor:'pointer'}}>
+          Schedule a Tour
+        </button>
       </div>
     </div>
   );

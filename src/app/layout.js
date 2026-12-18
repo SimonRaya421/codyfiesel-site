@@ -6,6 +6,13 @@ import { SITE, AGENT } from '../lib/brand';
 
 const TITLE = `${SITE.name} | ${AGENT.tagline.replace(/ · /g, ', ')} Homes`;
 
+// iPhone/iPad: normal device-width scaling (pinch zoom stays on) and a white Safari toolbar tint.
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#FFFFFF',
+};
+
 export const metadata = {
   title: {
     default: TITLE,
